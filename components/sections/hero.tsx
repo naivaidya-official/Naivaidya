@@ -104,10 +104,7 @@ export default function Hero() {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <a href="#problem">Learn More</a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="border-white/20 text-foreground hover:bg-white/5">
-                <a href="#cta">Contact Us</a>
+                <a href="#cta">Join the waitlist</a>
               </Button>
             </div>
           </div>
