@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { RevealGroup, SectionReveal, revealItem } from '@/components/ui/section-reveal';
+import { SectionReveal, revealItem } from '@/components/ui/section-reveal';
 
 export default function PregnancyCare() {
   return (
@@ -22,10 +22,10 @@ export default function PregnancyCare() {
           <motion.div
             variants={revealItem}
             whileHover={{ y: -8 }}
-            className="rounded-2xl p-8 border border-white/10 bg-gradient-to-br from-white/5 via-white/2 to-transparent backdrop-blur-lg hover:border-cyan-400/30 transition-all duration-300"
+            className="rounded-2xl p-8 border border-white/10 bg-gradient-to-br from-white/5 via-white/2 to-transparent backdrop-blur-lg hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/15 hover:shadow-2xl transition-all duration-300 group"
           >
             <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-foreground">Week-by-Week</h3>
+              <h3 className="text-2xl font-bold text-foreground group-hover:text-cyan-300 transition-colors">Week-by-Week</h3>
               <p className="text-foreground/60">Guided milestones and development tracking tailored to your trimester.</p>
             </div>
           </motion.div>
@@ -33,10 +33,10 @@ export default function PregnancyCare() {
           <motion.div
             variants={revealItem}
             whileHover={{ y: -8 }}
-            className="rounded-2xl p-8 border border-white/10 bg-gradient-to-br from-white/5 via-white/2 to-transparent backdrop-blur-lg hover:border-cyan-400/30 transition-all duration-300"
+            className="rounded-2xl p-8 border border-white/10 bg-gradient-to-br from-white/5 via-white/2 to-transparent backdrop-blur-lg hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/15 hover:shadow-2xl transition-all duration-300 group"
           >
             <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-foreground">Kick Counter</h3>
+              <h3 className="text-2xl font-bold text-foreground group-hover:text-cyan-300 transition-colors">Kick Counter</h3>
               <p className="text-foreground/60">Real-time fetal movement tracking and emergency escalation.</p>
             </div>
           </motion.div>
@@ -44,10 +44,10 @@ export default function PregnancyCare() {
           <motion.div
             variants={revealItem}
             whileHover={{ y: -8 }}
-            className="rounded-2xl p-8 border border-white/10 bg-gradient-to-br from-white/5 via-white/2 to-transparent backdrop-blur-lg hover:border-cyan-400/30 transition-all duration-300"
+            className="rounded-2xl p-8 border border-white/10 bg-gradient-to-br from-white/5 via-white/2 to-transparent backdrop-blur-lg hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/15 hover:shadow-2xl transition-all duration-300 group"
           >
             <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-foreground">Mental Wellness</h3>
+              <h3 className="text-2xl font-bold text-foreground group-hover:text-cyan-300 transition-colors">Mental Wellness</h3>
               <p className="text-foreground/60">Emotional support, nutrition plans, and midwife consultations.</p>
             </div>
           </motion.div>

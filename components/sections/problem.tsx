@@ -5,7 +5,7 @@ import { RevealGroup, SectionReveal, revealItem } from '@/components/ui/section-
 
 export default function Problem() {
   return (
-    <SectionReveal className="relative bg-background py-24 lg:py-32">
+    <SectionReveal id="problem" className="relative bg-background py-24 lg:py-32">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-blue-400/5 rounded-full blur-3xl" />
       </div>
@@ -50,14 +50,17 @@ export default function Problem() {
             <motion.div
               key={i}
               variants={revealItem}
-              className="rounded-xl p-6 lg:p-8 space-y-4 group transition-all duration-300 border border-white/10"
+              whileHover={{ y: -8 }}
+              className="rounded-xl p-6 lg:p-8 space-y-4 group transition-all duration-300 border border-white/10 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/10"
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
                 backdropFilter: 'blur(20px)',
               }}
             >
-              <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
-              <p className="text-foreground/60 leading-relaxed">{item.description}</p>
+              <h3 className="text-lg font-semibold text-foreground group-hover:text-cyan-300 transition-colors">
+                {item.title}
+              </h3>
+              <p className="text-foreground/70 leading-relaxed">{item.description}</p>
             </motion.div>
           ))}
         </RevealGroup>

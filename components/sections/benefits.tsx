@@ -25,7 +25,7 @@ export default function Benefits() {
             {
               title: 'Priority Emergency Response',
               description: 'Get fast-tracked to the front of the queue with guaranteed response times under 15 minutes for emergency cases.',
-              highlight: true
+              highlight: false,
             },
             {
               title: 'Expert Specialist Access',
@@ -40,7 +40,7 @@ export default function Benefits() {
             {
               title: 'Coordinated Care Network',
               description: 'Seamless coordination between hospitals, clinics, and specialists ensures comprehensive treatment.',
-              highlight: true
+              highlight: false
             },
             {
               title: 'Real-time Status Updates',
@@ -50,48 +50,27 @@ export default function Benefits() {
             {
               title: 'Premium Facilities',
               description: 'Access to private rooms, advanced diagnostics, and state-of-the-art medical equipment.',
-              highlight: true
+              highlight: false
             },
           ].map((benefit, i) => (
             <motion.div
               key={i}
               variants={revealItem}
-              className="rounded-2xl p-8 lg:p-10 space-y-4 transition-all duration-300 border"
+              whileHover={{ y: -8 }}
+              className="rounded-2xl p-8 lg:p-10 space-y-4 transition-all duration-300 border border-white/10 bg-gradient-to-br from-cyan-400/10 via-white/5 to-transparent backdrop-blur-xl hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:shadow-[0_24px_80px_rgba(14,165,233,0.16)]"
               style={{
-                backgroundColor: benefit.highlight
-                  ? 'rgba(96, 165, 250, 0.08)'
-                  : 'rgba(255, 255, 255, 0.05)',
                 backdropFilter: 'blur(20px)',
-                borderColor: benefit.highlight ? 'rgba(96, 165, 250, 0.3)' : 'rgba(255, 255, 255, 0.1)',
+                borderColor: benefit.highlight ? 'rgba(96, 165, 250, 0.5)' : 'rgba(255, 255, 255, 0.18)',
                 borderWidth: benefit.highlight ? '2px' : '1px',
               }}
             >
               <div className="flex items-start gap-3">
                 <div className="size-6 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-400 flex-shrink-0 mt-1" />
-                <h3 className="text-xl font-semibold text-foreground">{benefit.title}</h3>
+                <h3 className="text-xl font-semibold text-foreground group-hover:text-cyan-300 transition-colors">
+                  {benefit.title}
+                </h3>
               </div>
               <p className="text-foreground/70 leading-relaxed">{benefit.description}</p>
-            </motion.div>
-          ))}
-        </RevealGroup>
-
-        <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-          {[
-            { label: 'Average Wait Reduction', value: '87%' },
-            { label: 'Patient Satisfaction', value: '98%' },
-            { label: 'Hospitals Network', value: '500+' },
-          ].map((stat, i) => (
-            <motion.div 
-              key={i} 
-              variants={revealItem}
-              className="rounded-xl p-8 text-center space-y-2 border border-white/10"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                backdropFilter: 'blur(20px)',
-              }}
-            >
-              <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">{stat.value}</div>
-              <p className="text-foreground/60">{stat.label}</p>
             </motion.div>
           ))}
         </RevealGroup>

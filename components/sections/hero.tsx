@@ -103,35 +103,14 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Learn More
+              <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                <a href="#problem">Learn More</a>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/20 text-foreground hover:bg-white/5">
-                Contact Us
+              <Button asChild size="lg" variant="outline" className="border-white/20 text-foreground hover:bg-white/5">
+                <a href="#cta">Contact Us</a>
               </Button>
             </div>
-
-            <RevealGroup className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-3">
-              {[
-                { value: '50K+', label: 'Active Members' },
-                { value: '4.9★', label: 'Patient Rating' },
-                { value: '24/7', label: 'Emergency Support' },
-              ].map((item) => (
-                <motion.div
-                  key={item.label}
-                  variants={revealItem}
-                  whileHover={{ y: -4, scale: 1.01 }}
-                  className="rounded-[32px] border border-white/10 bg-white/10 bg-clip-padding p-6 shadow-[0_20px_60px_-35px_rgba(56,189,248,0.4)] backdrop-blur-xl transition-all duration-400 hover:border-cyan-300/30 hover:shadow-[0_30px_80px_-40px_rgba(56,189,248,0.45)]"
-                >
-                  <div className="text-3xl font-semibold text-primary">
-                    <AnimatedCounter target={item.value} />
-                  </div>
-                  <p className="mt-3 text-sm text-foreground/60">{item.label}</p>
-                </motion.div>
-              ))}
-            </RevealGroup>
           </div>
-
         </div>
       </div>
       </motion.div>

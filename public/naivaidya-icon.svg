@@ -1,0 +1,19 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tealGradient" x1="30" y1="20" x2="150" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+    <linearGradient id="goldGradient" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="180" height="180" rx="34" fill="white" />
+  <rect x="40" y="52" width="36" height="76" rx="10" fill="url(#tealGradient)" />
+  <rect x="24" y="86" width="76" height="36" rx="10" fill="url(#tealGradient)" />
+  <rect x="70" y="92" width="36" height="68" rx="10" fill="url(#goldGradient)" />
+  <path d="M110 44C122 26 150 18 162 36C172 50 170 72 156 82" stroke="url(#tealGradient)" stroke-width="12" stroke-linecap="round" fill="none" />
+  <circle cx="152" cy="88" r="18" fill="#F59E0B" stroke="#0F766E" stroke-width="10" />
+  <path d="M142 98C138 120 116 132 96 128" stroke="#0F766E" stroke-width="12" stroke-linecap="round" fill="none" />
+</svg>

@@ -1,13 +1,13 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
         <div className="flex items-center gap-2">
-          <div className="size-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-400" />
+          <Image src="/naivaidya-icon.jpeg" alt="Naivaidya logo" width={32} height={32} className="h-8 w-8 object-contain" />
           <span className="text-xl font-semibold text-foreground">Naivaidya</span>
         </div>
 
@@ -21,14 +21,14 @@ export default function Header() {
           <a href="#how-it-works" className="text-sm text-foreground/70 hover:text-foreground transition-colors">
             How It Works
           </a>
-          <a href="#faq" className="text-sm text-foreground/70 hover:text-foreground transition-colors">
-            FAQ
-          </a>
         </nav>
 
-        <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+        <a
+          href="#cta"
+          className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        >
           Contact Us
-        </Button>
+        </a>
       </div>
     </header>
   );
