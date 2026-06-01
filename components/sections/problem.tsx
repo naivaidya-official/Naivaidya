@@ -1,78 +1,67 @@
 'use client';
 
+import { motion } from "framer-motion";
+import { RevealGroup, SectionReveal, revealItem } from '@/components/ui/section-reveal';
+
 export default function Problem() {
   return (
-    <section className="relative bg-background py-24 lg:py-32">
+    <SectionReveal className="relative bg-background py-24 lg:py-32">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-blue-400/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="text-center space-y-6 mb-16">
-          <h2 className="text-balance text-4xl lg:text-5xl font-bold text-foreground">
-            The Problem with Traditional Healthcare
+        <div className="text-center space-y-6 mb-20">
+          <h2 className="text-balance text-5xl lg:text-7xl font-bold text-foreground">
+            Healthcare shouldn't cost you time.
           </h2>
-          <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
-            Waiting weeks for appointments. Sitting for hours in emergency rooms. Missing critical care windows.
+          <p className="text-lg text-foreground/50 max-w-2xl mx-auto">
+            Yet today, getting care means waiting — often when it matters most.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {[
             {
-              icon: '⏱️',
-              title: 'Long Wait Times',
-              description: 'Average 3-6 week wait for specialist appointments while your condition worsens'
+              title: 'No Night Pharmacies',
+              description: 'Essential medicines unavailable at night leaves patients stranded during emergencies.'
             },
             {
-              icon: '🏥',
-              title: 'ER Overcrowding',
-              description: 'Emergency rooms stretched thin with hours-long waits for urgent care evaluation'
+              title: 'Stock Unavailability',
+              description: 'Critical medicines often out of stock across local suppliers, delaying treatment.'
             },
             {
-              icon: '🚫',
-              title: 'Limited Access',
-              description: 'Difficulty reaching healthcare providers during critical moments when you need help most'
+              title: 'Doctor Access Gap',
+              description: 'Difficulty reaching qualified doctors quickly, especially after-hours.'
             },
             {
-              icon: '💰',
-              title: 'Inefficient Care',
-              description: 'Fragmented treatment without priority coordination between providers and facilities'
+              title: 'Prescription Friction',
+              description: 'Paper prescriptions and manual workflows create delays and errors.'
             },
             {
-              icon: '📋',
-              title: 'Red Tape',
-              description: 'Endless paperwork and bureaucracy delaying your path to necessary medical treatment'
+              title: 'Price Opacity',
+              description: 'Patients face unclear pricing and unexpected costs when sourcing medicines.'
             },
             {
-              icon: '😰',
-              title: 'Stress & Anxiety',
-              description: 'Uncertainty about when you&apos;ll receive care compounds your health concerns'
+              title: 'Fragmented Journey',
+              description: 'Care delivery split across multiple apps and providers, creating friction.'
             },
           ].map((item, i) => (
-            <div 
-              key={i} 
+            <motion.div
+              key={i}
+              variants={revealItem}
               className="rounded-xl p-6 lg:p-8 space-y-4 group transition-all duration-300 border border-white/10"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 backdropFilter: 'blur(20px)',
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-              }}
             >
-              <div className="text-4xl">{item.icon}</div>
               <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
               <p className="text-foreground/60 leading-relaxed">{item.description}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </RevealGroup>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

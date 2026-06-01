@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import { RevealGroup, SectionReveal, revealItem } from '@/components/ui/section-reveal';
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -34,7 +36,7 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" className="relative bg-background py-24 lg:py-32">
+    <SectionReveal id="faq" className="relative bg-background py-24 lg:py-32">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-cyan-400/5 rounded-full blur-3xl" />
       </div>
@@ -49,10 +51,11 @@ export default function FAQ() {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <RevealGroup className="space-y-4">
           {faqs.map((faq, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={revealItem}
               className="rounded-lg overflow-hidden transition-all duration-300 border border-white/10"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -80,11 +83,12 @@ export default function FAQ() {
                   </p>
                 </div>
               )}
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </RevealGroup>
 
-        <div 
+        <motion.div 
+          variants={revealItem}
           className="mt-12 rounded-2xl p-8 lg:p-12 text-center space-y-4 border border-white/10"
           style={{
             backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -95,8 +99,8 @@ export default function FAQ() {
           <p className="text-foreground/70">
             Contact our support team 24/7 at support@mediwait.com or call 1-800-MEDI-WAIT
           </p>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

@@ -1,8 +1,11 @@
 'use client';
 
+import { motion } from "framer-motion";
+import { RevealGroup, SectionReveal, revealItem } from '@/components/ui/section-reveal';
+
 export default function Benefits() {
   return (
-    <section id="benefits" className="relative bg-background py-24 lg:py-32">
+    <SectionReveal id="benefits" className="relative bg-background py-24 lg:py-32">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-cyan-400/5 rounded-full blur-3xl" />
       </div>
@@ -10,14 +13,14 @@ export default function Benefits() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="text-center space-y-6 mb-16">
           <h2 className="text-balance text-4xl lg:text-5xl font-bold text-foreground">
-            Why Choose MediWait?
+            Why Choose Naivaidya?
           </h2>
           <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
             Experience healthcare the way it should be—fast, reliable, and patient-centered.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <RevealGroup className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {[
             {
               title: 'Priority Emergency Response',
@@ -50,8 +53,9 @@ export default function Benefits() {
               highlight: true
             },
           ].map((benefit, i) => (
-            <div
+            <motion.div
               key={i}
+              variants={revealItem}
               className="rounded-2xl p-8 lg:p-10 space-y-4 transition-all duration-300 border"
               style={{
                 backgroundColor: benefit.highlight
@@ -67,18 +71,19 @@ export default function Benefits() {
                 <h3 className="text-xl font-semibold text-foreground">{benefit.title}</h3>
               </div>
               <p className="text-foreground/70 leading-relaxed">{benefit.description}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </RevealGroup>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
           {[
             { label: 'Average Wait Reduction', value: '87%' },
             { label: 'Patient Satisfaction', value: '98%' },
             { label: 'Hospitals Network', value: '500+' },
           ].map((stat, i) => (
-            <div 
+            <motion.div 
               key={i} 
+              variants={revealItem}
               className="rounded-xl p-8 text-center space-y-2 border border-white/10"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -87,10 +92,10 @@ export default function Benefits() {
             >
               <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">{stat.value}</div>
               <p className="text-foreground/60">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </RevealGroup>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

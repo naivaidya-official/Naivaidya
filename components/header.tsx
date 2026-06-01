@@ -8,7 +8,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
         <div className="flex items-center gap-2">
           <div className="size-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-400" />
-          <span className="text-xl font-semibold text-foreground">MediWait</span>
+          <span className="text-xl font-semibold text-foreground">Naivaidya</span>
         </div>
 
         <nav className="hidden gap-8 lg:flex">
@@ -27,7 +27,7 @@ export default function Header() {
         </nav>
 
         <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-          Join Waitlist
+          Contact Us
         </Button>
       </div>
     </header>
