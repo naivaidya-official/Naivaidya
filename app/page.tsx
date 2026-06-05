@@ -11,12 +11,17 @@ import HowItWorks from '@/components/sections/how-it-works';
 import CTA from '@/components/sections/cta';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
+import CareDashboard from '@/components/sections/care-dashboard';
+import { useAuth } from '@/context/auth-context';
 
 export default function Home() {
+  const { user } = useAuth();
+
   return (
     <main className="min-h-screen bg-background">
       <Header />
       <Hero />
+      {user && <CareDashboard />}
       <Problem />
       <Benefits />
       <Solution />
